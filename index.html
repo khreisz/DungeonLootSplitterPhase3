@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Zaid Khreis">
+    <title>Dungeon Loot Splitter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dungeon Loot Splitter</h1>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Party Setup</h2>
+            <label for="partySize">Number of Party Members:</label>
+            <input type="number" id="partySize" min="1" step="1" value="1">
+        </section>
+
+        <section class="panel">
+            <h2>Add Loot</h2>
+            <label for="lootName">Loot Name:</label>
+            <input type="text" id="lootName">
+            
+            <label for="lootValue">Loot Value:</label>
+            <input type="number" id="lootValue" min="0" step="0.01">
+
+            <label for="lootQuantity">Quantity:</label>
+            <input type="number" id="lootQuantity" min="1" step="1">
+            
+            <button id="addLootBtn">Add Loot</button>
+            <p id="errorMessage" class="error-msg"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Loot List</h2>
+            <div id="noLootMessage">No loot added.</div>
+
+            <div class="loot-table" id="lootTable">
+                <div class="loot-header">Name</div>
+                <div class="loot-header">Value</div>
+                <div class="loot-header">Quantity</div>
+                <div class="loot-header">Remove</div>
+                <div id="lootRows"></div>
+            </div>
+
+            <div class="total-row" id="runningTotalRow">
+                Total Loot: $<span id="totalLoot">0.00</span>
+            </div>
+            
+            <button id="resetBtn" class="reset-btn">Reset All</button>
+        </section>
+
+        <section class="panel">
+            <h2>Split Loot</h2>
+            <button id="splitLootBtn">Split Loot</button>
+            <div id="splitResults">
+                <p>Total Loot: $<span id="splitTotal">0.00</span></p>
+                <p>Loot Per Party Member: $<span id="lootPerMember">0.00</span></p>
+            </div>
+        </section>
+
+        <section class="panel reflection">
+            <h2>Logic Explanation</h2>
+            <p>The loot array is the single source of truth, saved to <code>localStorage</code> via JSON upon mutation and restored on load. <code>updateUI()</code> acts independently to calculate totals and render the screen, while the Reset button clears both memory and storage.</p>
+        </section>
+    </main>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
